@@ -32,7 +32,8 @@ public record ValidationFailure(string Property, string ValidationMessage)
 /// A failure caused by a domain rule.
 /// </summary>
 /// <param name="Message">The message describing the domain failure.</param>
-public record DomainFailure(string Message) : Failure(Message);
+public record DomainFailure(string Message) 
+    : Failure(Message);
 
 /// <summary>
 /// A failure caused by an exception.
@@ -54,4 +55,5 @@ public record SystemFailure(string System, string Message)
 /// A failure that consists of multiple inner failures.
 /// </summary>
 /// <param name="Failures">The failures that make up this aggregate failure.</param>
-public record AggregateFailure(IEnumerable<Failure> Failures) : Failure($"Multiple failures occurred: {string.Join("; ", Failures.Select(f => f.Message))}");
+public record AggregateFailure(IEnumerable<Failure> Failures) 
+    : Failure($"Multiple failures occurred: {string.Join("; ", Failures.Select(f => f.Message))}");

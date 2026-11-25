@@ -19,6 +19,22 @@ public static class FailuresExtensions
     }
 
     /// <summary>
+    /// Extracts the failure objects from all failed <see cref="IResult"/> instances in the collection.
+    /// </summary>
+    /// <param name="results">The collection of <see cref="IResult"/> instances to evaluate. Cannot be <c>null</c>.</param>
+    /// <returns>An <see cref="IEnumerable{Failure}"/> of failure values from failed results.</returns>
+    public static IEnumerable<Failure> Failures(this IEnumerable<IResult> results)
+    {
+        foreach (var result in results)
+        {
+            if (result.TryGetFailure(out var failure))
+            {
+                yield return failure;
+            }
+        }
+    }
+
+    /// <summary>
     /// Extracts the failure objects from all failed <see cref="Result"/> instances in the collection.
     /// </summary>
     /// <param name="results">The collection of <see cref="Result{TValue}"/> instances to evaluate. Cannot be <c>null</c>.</param>

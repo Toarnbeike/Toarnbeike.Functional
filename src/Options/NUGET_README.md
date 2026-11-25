@@ -28,15 +28,15 @@ Option<string> message = "Hello World!";
 Option<string> missing = Option.None;
 
 // Transform the value
-var messageLength = message.Map(value => value.Length);                     // Option<int> with value 12
-var newMissing = missing.Map(_ => "Not executed");                          // Option<string>, still None.
+var messageLength = message.Map(value => value.Length);                      // Option<int> with value 12
+var newMissing = missing.Map(_ => "Not executed");                           // Option<string>, still None.
 
 // Consume the value
-Console.WriteLine($"Message had {messageLength.Reduce(0)} characters");    // Message had 12 characters
-Console.WriteLine($"Missing was replaced by: {newMissing.Reduce("Hello")); // Missing was replaced by: Hello
+Console.WriteLine($"Message had {messageLength.Reduce(0)} characters");      // Message had 12 characters
+Console.WriteLine($"Missing was replaced by: {newMissing.Reduce("Hello")}"); // Missing was replaced by: Hello
 ```
 
-Key properties of working with Unions:
+Key properties of working with Options:
 - `null` values and nullable notation is replaced with `Option` and extensions thereof.
 - Values are never consumed directly, but always using `Reduce()` or `switch` expressions to provide an alternative for a missing value.
 - Mapping, binding, etc. modifies the value when present, but missing values remain `Option.None`.
