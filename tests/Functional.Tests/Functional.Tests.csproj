@@ -20,14 +20,10 @@
 		<Using Include="Toarnbeike.Results" />
 		<Using Include="Toarnbeike.Results.Collections" />
 		<Using Include="Toarnbeike.Results.Extensions" />
-		<Using Include="Toarnbeike.Results.Failures" />
-		<Using Include="Toarnbeike.Results.Rules" />
-		<Using Include="Toarnbeike.Results.Rules.Extensions" />
-		<Using Include="Toarnbeike.Results.Validation" />
-		<Using Include="Toarnbeike.Results.Validation.Extensions" />
+		<Using Include="Toarnbeike.Rules" />
+		<Using Include="Toarnbeike.Rules.Extensions" />
 		<Using Include="Toarnbeike.Options" />
 		<Using Include="Toarnbeike.Options.Collections" />
 		<Using Include="Toarnbeike.Options.Extensions" />
-		<Using Include="Toarnbeike.Unions" />
 	</ItemGroup>
 </Project>

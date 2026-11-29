@@ -11,8 +11,11 @@ public static class AsOptionExtensions
     /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="result">The result to convert.</param>
     /// <returns>An <see cref="Option{T}"/> containing the value when available; otherwise, <see cref="Option.None"/>.</returns>
-    public static Option<T> AsOption<T>(this Result<T?> result) where T : notnull =>
-        result.TryGetValue(out var value) ? value : Option.None;
+    public static Option<T> AsOption<T>(this Result<T> result) where T : notnull => result switch
+    {
+        T value => value,
+        Failure => Option.None
+    };
 
     /// <summary>
     /// Converts a <see cref="Task{Result{T}}"/> to a <see cref="Task{Option{T}}"/>.
@@ -21,6 +24,6 @@ public static class AsOptionExtensions
     /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="resultTask">The task containing the result to convert.</param>
     /// <returns>A task containing an <see cref="Option{T}"/> with the value when available; otherwise, <see cref="Option.None"/>.</returns>
-    public static Task<Option<T>> AsOptionAsync<T>(this Task<Result<T?>> resultTask) where T : notnull =>
+    public static Task<Option<T>> AsOptionAsync<T>(this Task<Result<T>> resultTask) where T : notnull =>
         resultTask.ContinueWith(task => task.Result.AsOption());
 }

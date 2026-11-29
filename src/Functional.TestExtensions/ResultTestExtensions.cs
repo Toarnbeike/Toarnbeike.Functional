@@ -47,9 +47,9 @@ public static class ResultTestExtensions
             Failure failure => failure
         };
 
-        public void ShouldBeTestFailure()
+        public TestFailure ShouldBeTestFailure()
         {
-            var _ = result switch
+            return result switch
             {
                 TValue => throw new AssertionFailedException($"Expected a TestFailure but got Success with value of type {typeof(TValue).Name}."),
                 Failure failure => failure.ShouldBeTestFailure(),

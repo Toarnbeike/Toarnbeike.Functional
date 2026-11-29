@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<RootNamespace>Toarnbeike.Rules</RootNamespace>
+
+		<PackageId>Toarnbeike.Functional.Rules</PackageId>
+		<!-- Version is managed centrally in Directory.build.props to keep versions in sync.-->
+		<Description>Functional-style validation and guard rules building on Toarnbeike.Results</Description>
+		<PackageTags>guard validate rule result monad functional ensure validator checks</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+
+
+	<ItemGroup>
+		<None Include="NUGET_README.md" Pack="true" PackagePath="\README.md" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Rules.Tests" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Options\Options.csproj" />
+		<ProjectReference Include="..\Results\Results.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Toarnbeike.Results" />
+	</ItemGroup>
+
+</Project>

@@ -1,34 +1,27 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	
+
 	<PropertyGroup>
 		<RootNamespace>Toarnbeike.Functional</RootNamespace>
 	</PropertyGroup>
-	
+
 	<ItemGroup>
 		<None Include="buildTransitive\**\*" Pack="true" PackagePath="buildTransitive\" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Toarnbeike.Results.Validation" Version="3.0.0-beta.2" />
-		<PackageReference Include="Toarnbeike.Unions" Version="2.0.0-beta.1" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <ProjectReference Include="..\Options\Options.csproj" />
+		<ProjectReference Include="..\Results\Results.csproj" />
+		<ProjectReference Include="..\Options\Options.csproj" />
+		<ProjectReference Include="..\Rules\Rules.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<Using Include="Toarnbeike.Results" />
 		<Using Include="Toarnbeike.Results.Collections" />
 		<Using Include="Toarnbeike.Results.Extensions" />
-		<Using Include="Toarnbeike.Results.Failures" />
-		<Using Include="Toarnbeike.Results.Rules" />
-		<Using Include="Toarnbeike.Results.Rules.Extensions" />
-		<Using Include="Toarnbeike.Results.Validation" />
-		<Using Include="Toarnbeike.Results.Validation.Extensions" />
+		<Using Include="Toarnbeike.Rules" />
+		<Using Include="Toarnbeike.Rules.Extensions" />
 		<Using Include="Toarnbeike.Options" />
 		<Using Include="Toarnbeike.Options.Collections" />
 		<Using Include="Toarnbeike.Options.Extensions" />
-		<Using Include="Toarnbeike.Unions" />
 	</ItemGroup>
 </Project>

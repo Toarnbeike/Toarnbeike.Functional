@@ -1,5 +1,5 @@
 ﻿using Shouldly;
-using Toarnbeike.Results.TestExtensions;
+using Toarnbeike.Functional.TestExtensions;
 
 namespace Toarnbeike.Functional.Options.Extensions;
 

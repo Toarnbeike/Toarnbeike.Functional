@@ -12,8 +12,8 @@ public static class AsResultExtensions
     /// <returns>A successful result containing the option value when present; otherwise a failed result created by <paramref name="failureFactory"/>.</returns>
     public static Result<T> AsResult<T>(this Option<T> option, Func<Failure> failureFactory) where T : notnull => option switch
     {
-        T value => Result<T>.Success(value),
-        None => Result<T>.Failure(failureFactory())
+        T value => value,
+        None => failureFactory()
     };
 
     /// <summary>

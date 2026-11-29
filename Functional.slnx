@@ -17,20 +17,18 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Eithers/Eithers.csproj" Id="be7f680b-7bd6-4b62-9b3f-df4f92c632e4" />
-    <Project Path="src/Functional.TestExtensions/Functional.TestExtensions.csproj" />
     <Project Path="src/Functional/Functional.csproj" />
+    <Project Path="src/Functional.TestExtensions/Functional.TestExtensions.csproj" />
     <Project Path="src/Options/Options.csproj" />
-    <Project Path="src/Results.Checks/Results.Checks.csproj" />
-    <Project Path="src/Results.Rules/Results.Rules.csproj" Id="7832fdb0-015c-4492-9604-e5bdef98822f" />
     <Project Path="src/Results/Results.csproj" />
+    <Project Path="src/Rules/Rules.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Functional.TestExtensions.Tests/Functional.TestExtensions.Tests.csproj" />
     <Project Path="tests/Functional.Tests/Functional.Tests.csproj" />
     <Project Path="tests/Options.Tests/Options.Tests.csproj" />
-    <Project Path="tests/Results.Checks.Tests/Results.Checks.Tests.csproj" />
     <Project Path="tests/Results.Tests/Results.Tests.csproj" />
+    <Project Path="tests/Rules.Tests/Rules.Tests.csproj" />
   </Folder>
   <Folder Name="/workflows/">
     <File Path=".github/workflows/build.yaml" />

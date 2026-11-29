@@ -4,7 +4,7 @@ using Shouldly;
 namespace Toarnbeike.Functional.TestExtensions;
 
 /// <summary>
-/// Tests for the <see cref="TestExtensions"/> class.
+/// Tests for the <see cref="OptionTestExtensions"/> class.
 /// </summary>
 public class OptionTestExtensionsTests
 {
