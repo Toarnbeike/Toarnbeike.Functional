@@ -2,11 +2,18 @@
 
 	<PropertyGroup>
 		<RootNamespace>Toarnbeike.Functional.TestExtensions</RootNamespace>
+		<PackageId>Toarnbeike.Functional.TestExtensions</PackageId>
+		<Description>Test assertion extensions for Toarnbeike options and results</Description>
+		<PackageTags>toarnbeike functional options results testing assertions</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Options\Options.csproj" />
-	  <ProjectReference Include="..\Results\Results.csproj" />
+		<None Include="NUGET_README.md" Pack="true" PackagePath="\README.md" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<ProjectReference Include="..\Functional\Functional.csproj" />
+	</ItemGroup>
+	
 </Project>

@@ -8,7 +8,7 @@ This is syntactic sugar over Bind and Map, preserving the same missing value pro
 
 1. [How it works](#how-it-works)
 1. [Example](#example)
-1. [None propagation](#missing-value-propagation)
+1. [None propagation](#none-propagation)
 1. [When to use](#when-to-use)
 1. [When not to use](#when-not-to-use)
 1. [Design notes](#design-notes)

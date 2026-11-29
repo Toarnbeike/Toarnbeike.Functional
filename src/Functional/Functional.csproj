@@ -2,7 +2,17 @@
 
 	<PropertyGroup>
 		<RootNamespace>Toarnbeike.Functional</RootNamespace>
+		
+		<PackageId>Toarnbeike.Functional</PackageId>
+		<!-- Version is managed centrally in Directory.build.props to keep versions in sync.-->
+		<Description>Functional extensions for .NET in the Toarnbeike ecosystem</Description>
+		<PackageTags>toarnbeike options results rules extensions meta package</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\README.md" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<None Include="buildTransitive\**\*" Pack="true" PackagePath="buildTransitive\" />
@@ -15,13 +25,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Using Include="Toarnbeike.Options" />
+		<Using Include="Toarnbeike.Options.Collections" />
+		<Using Include="Toarnbeike.Options.Extensions" />
 		<Using Include="Toarnbeike.Results" />
 		<Using Include="Toarnbeike.Results.Collections" />
 		<Using Include="Toarnbeike.Results.Extensions" />
 		<Using Include="Toarnbeike.Rules" />
 		<Using Include="Toarnbeike.Rules.Extensions" />
-		<Using Include="Toarnbeike.Options" />
-		<Using Include="Toarnbeike.Options.Collections" />
-		<Using Include="Toarnbeike.Options.Extensions" />
 	</ItemGroup>
 </Project>

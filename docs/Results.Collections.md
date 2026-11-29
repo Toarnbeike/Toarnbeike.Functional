@@ -62,7 +62,7 @@ This method is useful when:
 
 | Behaviour		   | `Aggregate`                            | `Sequence`                            |
 |------------------|----------------------------------------|---------------------------------------|
-| Failures         | Collects all into an AggregateFailure  | Returns the first failure encountered |
+| Failures         | Returns one or aggregates multiple     | Returns the first failure encountered |
 | Evaluation       | Evaluates all results                  | Evaluates until first failure         |
 | Use case         | Validation/reporting                   | Pipelines/execution                   |
 
@@ -119,5 +119,5 @@ Order is preserved within each collection.
 
 ## Notes
 
-- All extension methods have overloads for `Task<IEnumerable<Result<T>>>`, allowing fluent async composition.
+- Async methods accept `IEnumerable<Task<Result<T>>>` (and, where supported, `IEnumerable<Task<Result>>`). They await all tasks before processing the results. In particular, `SequenceAsync` returns the first failure in input order after all tasks have completed; it does not fail fast while awaiting them.
 - Extension methods are located in the `Toarnbeike.Results.Collections` namespace.

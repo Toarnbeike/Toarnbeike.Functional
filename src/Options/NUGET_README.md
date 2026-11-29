@@ -5,7 +5,7 @@
 # Toarnbeike.Options
 
 This package provides a **lightweight and expressive [Option (Maybe) monad](https://en.wikipedia.org/wiki/Option_type)** for explicit handling of missing values in .NET,
-building on the C# 11 feature of Unions.  
+building on C# union types.
 
 Modelled as a `union Option<TValue>(TValue, None)`, an Option represents a value that can either be there, or be absent, without relying on nulls. 
 It improves code clarity and safety by making the **absence of a value explicit**, replacing null checks and exceptions with a functional approach.
@@ -41,6 +41,6 @@ Key properties of working with Options:
 - Values are never consumed directly, but always using `Reduce()` or `switch` expressions to provide an alternative for a missing value.
 - Mapping, binding, etc. modifies the value when present, but missing values remain `Option.None`.
 
-For a full developer guide, see the [documentation](../../docs/Options.md).
+For a full developer guide, see the [documentation](https://github.com/Toarnbeike/Toarnbeike.Functional/blob/main/docs/Options.md).
 
 ---

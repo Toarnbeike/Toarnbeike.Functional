@@ -9,6 +9,9 @@
     <File Path="docs/Results.Failures.md" />
     <File Path="docs/Results.Linq.md" />
     <File Path="docs/Results.md" />
+    <File Path="docs/Rules.Extensions.md" />
+    <File Path="docs/Rules.md" />
+    <File Path="docs/Rules.Validators.md" />
   </Folder>
   <Folder Name="/solution items/">
     <File Path=".gitignore" />
@@ -17,8 +20,8 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/Functional/Functional.csproj" />
     <Project Path="src/Functional.TestExtensions/Functional.TestExtensions.csproj" />
+    <Project Path="src/Functional/Functional.csproj" />
     <Project Path="src/Options/Options.csproj" />
     <Project Path="src/Results/Results.csproj" />
     <Project Path="src/Rules/Rules.csproj" />

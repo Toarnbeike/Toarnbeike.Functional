@@ -23,7 +23,7 @@ LINQ query syntax is translated by the compiler into method calls:
 
 Failures are propagated automatically without executing subsequent steps.
 
-The `Where` clause acts as a guard: if the predicate is not satisfied, the result transitions into a failure and the pipeline is short-circuited.
+The `Where` clause acts as a guard: if the predicate is not satisfied, the result becomes a `DomainFailure` with the message `LINQ predicate was not satisfied.` and the pipeline is short-circuited.
 
 ---
 
@@ -44,7 +44,9 @@ Equivalent method chain:
 ```csharp
 var result = GetUserId()
     .Bind(GetUserById)
-    .BindTap(user => user.IsActive ? Result.Success() : new Failure("whereLinq", "LINQ predicate was not satisfied."))
+    .Bind(user => user.IsActive
+        ? Result.Success(user)
+        : new DomainFailure("LINQ predicate was not satisfied."))
     .Map(user =>
     {
         var name = $"{user.FirstName} {user.LastName}";

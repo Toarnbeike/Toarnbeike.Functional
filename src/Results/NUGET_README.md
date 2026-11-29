@@ -4,7 +4,7 @@
 
 # Toarnbeike.Results
 
-This package provides a **lightweight, functional-style result abstraction** for explicit error handling in .NET, building on the C# 11 feature of Unions.
+This package provides a **lightweight, functional-style result abstraction** for explicit error handling in .NET, building on C# union types.
 
 Modelled as a `union Result<TValue>(TValue, Failure)`, a Result represents the outcome of an operation that can either succeed or fail, without relying on exceptions.
 For success, it can contain a value of type `TValue`, while for failure, it contains a `Failure` record with error details.
@@ -41,12 +41,12 @@ Result<int> failureResult = new DomainFailure("Something went wrong");
 
 // Transform a result
 var mapped = result.Map(val => $"success: {val}");         // Mapped to Result<string>
-var binded = failureResult.Bind(val => BindValue(val));    // Remains a failure.
+var bound = failureResult.Bind(val => Result.Success(val * 2)); // Remains a failure.
 
 // Consume the result
 var matched = mapped switch 
 {
-    TValue value => value,
+    string value => value,
     Failure failure => $"failure: {failure.Message}"
 };
 
@@ -59,4 +59,4 @@ Key properties of working with Results:
 - Mapping, binding, etc. modifies the value when present, but failures remain `Result.Failure`.
 - Switch expressions can be used to consume results, providing a clear and explicit way to handle both success and failure cases.
 
-For a full developer guide, see the [documentation](../../docs/Results.md).
+For a full developer guide, see the [documentation](https://github.com/Toarnbeike/Toarnbeike.Functional/blob/main/docs/Results.md).

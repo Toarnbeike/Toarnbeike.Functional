@@ -15,7 +15,7 @@ These extensions are inspired by functional programming paradigms and are design
 | [`Map(...)`](#map)			 | `Option<U>`   | Transforms the inner value 			         |
 | [`Bind(...)`](#bind)			 | `Option<U>`   | Chain operations returning `Option<T>`        |
 | [`Check(...)`](#check)		 | `Option<T>`   | Filter by predicate					         |
-| [`Match(...)`](#match)	     | `U`           | Pattern match: Some/ None                     |
+| [`Match(...)`](#match)	     | `U`           | Obsolete; use a switch expression instead     |
 | [`Reduce(...)`](#reduce)	     | `T`           | Fallback to a value if empty      		     |
 | [`Tap(...)`](#tap)			 | `Option<T>`   | Execute side-effect on value				     |
 | [`TapIfNone()`](#tapifnone)	 | `Option<T>`   | Execute side-effect when empty                |
@@ -117,18 +117,16 @@ Overloads are available for async checking and `Task<Option<T>>` versions.
 
 ## Match 
 
-The `Match` extension method allows you to create a result from either the `Some` branch or the `None` branch.
-`Match` is a terminating operation: it returns a result that does not allow further chaining.
+`Match` and its async overloads are obsolete and will be removed in version 1.0.0. Use a switch expression to handle `Some` and `None` instead:
 
 ```csharp
 Option<User> user = GetById(123);
-string result = user.Match(
-  some => CreateUserLabel(user),
-  () => "User not found"
-);
+string result = user switch
+{
+	User some => CreateUserLabel(some),
+	None => "User not found"
+};
 ```
-
-Overloads are available for async matching and `Task<Option<T>>` versions. 
 
 --- 
 

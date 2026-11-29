@@ -11,7 +11,7 @@ It improves code clarity and safety by making the **absence of a value explicit*
 ## Features
 
 - **Explicit missing value handling** Avoid using nulls for missing values; make absent a meaningful feature.
-- **Fluent extension methods:** Compose operations with `Bind`, `Map`, `Match`, `Reduce`, and more.
+- **Fluent extension methods:** Compose operations with `Bind`, `Map`, `Reduce`, and more.
 - **Fluent collection extensions:** Handle collections with missing values using `WhereValues`, `SelectValues`, `FirstOrNone` and more.
 - **Seamless async support:** Works naturally with Task and async pipelines.
 - **Functional programming inspired:** Inspired by FP principles for predictable, readable, and maintainable error handling.
@@ -67,6 +67,7 @@ For a detailed description of each of the methods, see [Extension docs](Options.
 Options can be consumed either by
 - using the `Reduce` method. This provides an alternative value when the option is `None`.
 - since `Option<T>` is a union in either the TValue state or the None state, the union can also be consumed using a regular switch expression.
+- using `IsSome`, `IsNone`, or `TryGetValue` to inspect its state and retrieve a present value.
 
 ```csharp
 string output = option.Reduce("fallback"); // if option whas None, the value fallback is used.
@@ -75,6 +76,19 @@ return option switch
     TValue value => $"Option had value: {value}",
     None => "Option was None"
 };
+```
+
+`IsSome` is true when the option contains a value; `IsNone` is true when it does not. `TryGetValue` returns true and supplies the value when present. For `None`, it returns false and sets the output to the type's default value, so only use the output after checking the return value.
+
+```csharp
+Option<string> name = "Ada";
+bool hasName = name.IsSome; // true
+bool isMissing = name.IsNone; // false
+
+if (name.TryGetValue(out var value))
+{
+    Console.WriteLine(value); // Ada
+}
 ```
 
 ---
@@ -96,7 +110,7 @@ The `Toarnbeike.Options.Extensions` namespace includes rich extensions for `Opti
 
 All methods support `async` variants and operate seamlessly with `Task<Option<TValue>>`.
 
-For information per method, see the [Extensions docs](docs/Extensions.md).
+For information per method, see the [Extensions docs](Options.Extensions.md).
 
 ---
 
@@ -135,13 +149,21 @@ These methods are also described in more detail in the [Collections docs](Option
 
 ## Linq query syntax
 
-Toarnbeike.Results supports C# LINQ query syntax for composing `Option<TValue>` pipelines using `from`, `select`, `let`, and `where`.
+Toarnbeike.Options supports C# LINQ query syntax for composing `Option<TValue>` pipelines using `from`, `select`, `let`, and `where`.
 
 This provides an alternative, declarative way to compose `Bind`, `Map`, and `Check` operations while preserving the same missing value propagation semantics.
 
 `None` values are automatically propagated and short-circuit execution of the query.
 
 See the [LINQ extensions docs](Options.Linq.md) for details and examples.
+
+---
+
+## Test extensions
+
+The separate `Toarnbeike.Functional.TestExtensions` package provides `ShouldBeSome` and `ShouldBeNone` assertions for test projects. These assertions intentionally throw when an expectation fails; use ordinary Option handling in application code.
+
+See the [test extensions guide](Functional.TestExtensions.md) for usage and result assertions.
 
 ---
 

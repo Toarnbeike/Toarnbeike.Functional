@@ -4,7 +4,7 @@
 
 # Toarnbeike.Results
 
-This package provides a **lightweight, functional-style result abstraction** for explicit error handling in .NET, building on the C# 11 feature of Unions.
+This package provides a **lightweight, functional-style result abstraction** for explicit error handling in .NET, building on C# union types.
 
 Modelled as a `union Result<TValue>(TValue, Failure)`, a Result represents the outcome of an operation that can either succeed or fail, without relying on exceptions.
 For success, it can contain a value of type `TValue`, while for failure, it contains a `Failure` record with error details.
@@ -55,12 +55,12 @@ Result<int> failureResult = new DomainFailure("Something went wrong");
 
 // Transform a result
 var mapped = result.Map(val => $"success: {val}");         // Mapped to Result<string>
-var binded = failureResult.Bind(val => BindValue(val));    // Remains a failure.
+var bound = failureResult.Bind(val => Result.Success(val * 2)); // Remains a failure.
 
 // Consume the result
 var matched = mapped switch 
 {
-    TValue value => value,
+    string value => value,
     Failure failure => $"failure: {failure.Message}"
 };
 
@@ -78,11 +78,8 @@ At any point, the result is either in a success state or in a failure state.
 
 ### What is a `Failure`?
 
-A failure is a state of the `Result`, which is represented by a `Failure` union.
-This union has at least the `Message` and `FailureCategory` properties, for human readable information
-about what caused the failure. 
-
-The `Failure` union contains 4 types of failures, namely `Validation`, `Domain`, `Exception`, and `System`.
+A failure is a state of a `Result`, represented by a `Failure` record with a human-readable `Message`.
+Built-in failure types include `ValidationFailure`, `DomainFailure`, `ExceptionFailure`, `SystemFailure`, and `AggregateFailure`.
 It is encouraged to create specific failure types that inherit one of these base types, for e.g. business related failures, create a new failure type that inherits from `DomainFailure`.
 For the more details regarding failures and the already provided failure types, see [Failures](Results.Failures.md)
 
@@ -108,7 +105,7 @@ Result<int> g = failure;                // Result<int>, state: failure
 ### Transformations
 
 Results can be transformed on value using the many provided extension methods.
-For an overview of the available methods, see [Extension methods](#extension-methods).
+For an overview of the available methods, see [Extensions](#extensions).
 For a detailed description of each of the methods, see [Extension documentation](Results.Extensions.md).
 
 ### Consumption
@@ -118,9 +115,10 @@ Results can be consumed either by
 - using the TryGet methods, either to get the value if a success or the failure if a failure.
 
 ```csharp
+Result<int> result = 42;
 var output = result switch
 {
-    TValue value => $"success: {value}",
+    int value => $"success: {value}",
     Failure failure => failure.Message
 };
 
@@ -150,7 +148,7 @@ The `Toarnbeike.Results.Extensions` namespace includes rich extensions for `Resu
 | `TryGetValue(...)`    | [ ]       | [x]         | Gets the success value if available              |
 | `TryGetFailure(...)`  | [x]       | [x]         | Gets the failure if present                      |
 
-All methods support `async` variants and operate seamlessly with `Task<Result<TValue>>`.
+Composition methods support task-based overloads. Await a task before calling `TryGetValue` or `TryGetFailure` on its result.
 
 For information per method see the [Extensions docs](Results.Extensions.md).
 
@@ -197,7 +195,22 @@ On the other hand, if the execution is successful, a `Result` or `Result<TValue>
 var result = Result.Try(() => SomeOperationThatMayThrow());
 ```
 
-Overloads of `Result.Try` are available for both synchronous and asynchronous operations, as well as for actions and functions that return a value.
+Choose the method based on the delegate's return type:
+
+| Method | Delegate | Return type |
+|--------|----------|-------------|
+| `Result.Try` | `Action` or `Func<T>` | `Result` or `Result<T>` |
+| `Result.TryAsync` | `Func<Task>` or `Func<Task<T>>` | `Task<Result>` or `Task<Result<T>>` |
+| `Result.TryValueAsync` | `Func<ValueTask>` or `Func<ValueTask<T>>` | `Task<Result>` or `Task<Result<T>>` |
+
+For asynchronous operations, pass a delegate and await the result:
+
+```csharp
+Result<int> taskResult = await Result.TryAsync(() => Task.FromResult(42));
+Result<int> valueTaskResult = await Result.TryValueAsync(() => ValueTask.FromResult(42));
+```
+
+Each method executes the delegate and captures exceptions as `ExceptionFailure`. The async methods also capture exceptions raised while awaiting the operation. For a `Task<T>` or `ValueTask<T>` operation that returns null, the async generic overloads return an `ExceptionFailure` rather than a successful null value.
 
 ---
 

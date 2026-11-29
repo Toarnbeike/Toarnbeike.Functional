@@ -49,7 +49,7 @@ Otherwise, the mapped value is wrapped in a new `Result<TOut>`.
 Can also be used to project a `Result` into a generic `Result<TValue>`:
 ``` csharp
 Result result = Validate();
-Result<int> projected = result.Map(_ => 42);
+Result<int> projected = result.Map(() => 42);
 ```
 
 ---
@@ -153,6 +153,6 @@ Returns `false` if the result is successful.
 
 ## Notes
 
-- All extension methods have overloads for `Task<Result<T>>`, allowing fluent async composition.
-- Extension methods are located in the Toarnbeike.Results.Extensions namespace.
-- Each method short-circuits on failure and only proceeds on success (as expected in functional chains).
+- The composition methods have task-based overloads; await a task before calling `TryGetValue` or `TryGetFailure`.
+- Composition extensions are located in `Toarnbeike.Results.Extensions`. `TryGetValue` is in `Toarnbeike.Results`, and `TryGetFailure` is a result member.
+- Composition methods generally propagate failures; `TapFailure` specifically runs its action on failure.

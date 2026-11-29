@@ -19,9 +19,9 @@ These extensions are designed to complement the core `Option<T>` API and follow 
 | [`AllValues()`](#allvalues)			| `bool`            | Check if collection contains only values    |
 | [`FirstOrNone()`](#firstornone)		| `Option<T>`       | Get first non None value in collection      |
 | [`LastOrNone()`](#lastornone)			| `Option<T>`       | Get last non None value in collection       |
-| [`SingleOrNone()`](#singgleornone)    | `Option<T>`       | Get the only non None instance			  |
+| [`SingleOrNone()`](#singleornone)     | `Option<T>`       | Get the only non None instance			  |
 
-The last three methods, [`FirstOrNone()`](#firstornone), [`LastOrNone()`](#lastornone) and [`SingleOrNone()`](#singgleornone) are also available for regular `IEnumerable<T>` collections.
+The last three methods, [`FirstOrNone()`](#firstornone), [`LastOrNone()`](#lastornone) and [`SingleOrNone()`](#singleornone) are also available for regular `IEnumerable<T>` collections.
 There these methods filter away any `null` values.
 
 ---
@@ -140,18 +140,18 @@ lastSomeMeasurementAbove20 = measurements.LastOrNone(value => value > 20);
 
 ### SingleOrNone
 
-The `LastOrNone` extension method returns the only element of a sequence that contains a value, or `None ` if the sequence contains no elements.
+The `SingleOrNone` extension method returns the only element of a sequence that contains a value, or `None` if the sequence contains no matching values.
 This method is both applicable for regular `IEnumerable<T>`, where it skips any `null`, and for `IEnumerable<Option<T>>`, where it skips any 'None' values.
 
 This method accepts an overload for filtering specific instances, similar to regular `IEnumerable<T>` `SingleOrDefault(Func<T, bool> predicate)` method.
 Similar to `SingleOrDefault`, it throws an exception when more than one instance is found.
 
 ```csharp
-IEnumerable<Measurement>> nullableMeasurements = GetAllMeasurements();
-Option<Measurement> measurementWithId123 = nullableMeasurements.SingleOrNone(value => value.Id == 123);
+IEnumerable<Measurement?> nullableMeasurements = GetAllMeasurements();
+Option<Measurement> measurementWithId123 = nullableMeasurements.SingleOrNone(value => value is not null && value.Id == 123);
 
 IEnumerable<Option<Measurement>> measurements = GetAllMeasurements();
-measurementWithId123 = nullableMeasurements.SingleOrNone(value => value.Id == 123);
+measurementWithId123 = measurements.SingleOrNone(value => value.Id == 123);
 ```
 
 ---
