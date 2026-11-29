@@ -61,11 +61,14 @@ public static class CollectionExtensions
         public Result<TProperty> HasBetween(int minCount, int maxCount, string? message = null)
         {
             return target.Apply((value, propertyName) =>
-                new EvaluationResult(
-                    value.Count() >= minCount && value.Count() <= maxCount,
+            {
+                var count = value.Count();
+                return new EvaluationResult(
+                    count >= minCount && count <= maxCount,
                     message ?? $"{propertyName} must contain between {minCount} and {maxCount} items",
                     ("minCount", minCount),
-                    ("maxCount", maxCount)));
+                    ("maxCount", maxCount));
+            });
         }
 
         /// <summary>

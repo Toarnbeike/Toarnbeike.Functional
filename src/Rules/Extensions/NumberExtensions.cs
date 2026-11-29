@@ -207,7 +207,7 @@ public static class NumberExtensions
         }
 
         /// <summary>
-        /// Rule that the remainder must be at most <paramref name="tolerance"/> or at least the factor minus the tolerance.
+        /// Rule that the provided number must be within <paramref name="tolerance"/> of a multiple of <paramref name="factor"/>.
         /// </summary>
         /// <param name="factor">The nonzero divisor used to calculate the remainder.</param>
         /// <param name="tolerance">The non-negative tolerance used to compare the remainder.</param>
@@ -220,8 +220,10 @@ public static class NumberExtensions
 
             return target.Apply((value, propertyName) =>
             {
-                var modulus = value % factor;
-                var isValid = modulus <= tolerance || modulus >= factor - tolerance;
+                var remainder = TNumber.Abs(value % factor);
+                var isValid = remainder <= tolerance || (TNumber.IsNegative(factor)
+                    ? -remainder <= factor + tolerance
+                    : tolerance >= factor || remainder >= factor - tolerance);
                 return new EvaluationResult(
                     isValid,
                     message ?? $"{propertyName} must be a multiple of {factor} with a tolerance of {tolerance}",

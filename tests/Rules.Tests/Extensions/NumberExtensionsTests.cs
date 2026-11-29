@@ -204,6 +204,48 @@ public class NumberExtensionsTests
         Should.Throw<ArgumentOutOfRangeException>(() => Rule.For(_min).MultipleOf(0)).ParamName.ShouldBe("factor");
 
     [Test]
+    public void MultipleOf_WithNegativeValuesAndFactors_RequiresZeroRemainder()
+    {
+        Rule.For(-20).MultipleOf(_min).ShouldBeSuccess();
+        Rule.For(20).MultipleOf(-_min).ShouldBeSuccess();
+        Rule.For(-20).MultipleOf(-_min).ShouldBeSuccess();
+        Rule.For(-23).MultipleOf(_min).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(23).MultipleOf(-_min).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(-23).MultipleOf(-_min).ShouldBeFailureOfType<RuleFailure>();
+    }
+
+    [Test]
+    public void MultipleOf_WithToleranceAndNegativeValue_EnforcesDistanceFromMultiple()
+    {
+        Rule.For(-_max).MultipleOf(_min, _tolerance).ShouldBeSuccess();
+        Rule.For(-_max - _tolerance).MultipleOf(_min, _tolerance).ShouldBeSuccess();
+        Rule.For(-_max + _tolerance).MultipleOf(_min, _tolerance).ShouldBeSuccess();
+        Rule.For(-3).MultipleOf(_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(-_max + _tolerance + 1).MultipleOf(_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(-_max - _tolerance - 1).MultipleOf(_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+    }
+
+    [Test]
+    public void MultipleOf_WithToleranceAndNegativeFactor_EnforcesDistanceFromMultiple()
+    {
+        Rule.For(_max).MultipleOf(-_min, _tolerance).ShouldBeSuccess();
+        Rule.For(_max - _tolerance).MultipleOf(-_min, _tolerance).ShouldBeSuccess();
+        Rule.For(_max + _tolerance).MultipleOf(-_min, _tolerance).ShouldBeSuccess();
+        Rule.For(_max - _tolerance - 1).MultipleOf(-_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(_max + _tolerance + 1).MultipleOf(-_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+    }
+
+    [Test]
+    public void MultipleOf_WithToleranceAndNegativeValueAndFactor_EnforcesDistanceFromMultiple()
+    {
+        Rule.For(-_max).MultipleOf(-_min, _tolerance).ShouldBeSuccess();
+        Rule.For(-_max - _tolerance).MultipleOf(-_min, _tolerance).ShouldBeSuccess();
+        Rule.For(-_max + _tolerance).MultipleOf(-_min, _tolerance).ShouldBeSuccess();
+        Rule.For(-_max - _tolerance - 1).MultipleOf(-_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(-_max + _tolerance + 1).MultipleOf(-_min, _tolerance).ShouldBeFailureOfType<RuleFailure>();
+    }
+
+    [Test]
     public void MultipleOf_WithTolerance_AcceptsBothRemainderBoundaries()
     {
         Rule.For(_max).MultipleOf(_min, _tolerance).ShouldBeSuccess();
@@ -215,6 +257,25 @@ public class NumberExtensionsTests
     [Test]
     public void MultipleOf_WithTolerance_UsesCustomMessage() =>
         Rule.For(_max + _tolerance + 1).MultipleOf(_min, _tolerance, _message).ShouldBeFailureOfType<RuleFailure>().Message.ShouldContain(_message);
+
+    [Test]
+    public void MultipleOf_WithToleranceAndMinimumFactor_DoesNotOverflow()
+    {
+        Rule.For(int.MinValue).MultipleOf(int.MinValue, 2).ShouldBeSuccess();
+        Rule.For(int.MinValue + 2).MultipleOf(int.MinValue, 2).ShouldBeSuccess();
+        Rule.For(int.MinValue + 3).MultipleOf(int.MinValue, 2).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(int.MaxValue).MultipleOf(int.MinValue, 1).ShouldBeSuccess();
+        Rule.For(int.MaxValue - 1).MultipleOf(int.MinValue, 1).ShouldBeFailureOfType<RuleFailure>();
+    }
+
+    [Test]
+    public void MultipleOf_WithUnsignedNumbersAndTolerance_HandlesBothSidesAndLargeTolerance()
+    {
+        Rule.For(18u).MultipleOf(10u, 2u).ShouldBeSuccess();
+        Rule.For(22u).MultipleOf(10u, 2u).ShouldBeSuccess();
+        Rule.For(23u).MultipleOf(10u, 2u).ShouldBeFailureOfType<RuleFailure>();
+        Rule.For(7u).MultipleOf(10u, 11u).ShouldBeSuccess();
+    }
 
     [Test]
     public void MultipleOf_WithTolerance_RejectsInvalidArguments()
