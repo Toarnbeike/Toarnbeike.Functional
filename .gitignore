@@ -419,3 +419,6 @@ FodyWeavers.xsd
 
 # Jetbrains rider
 .idea
+
+# Local MSBuild overrides
+Directory.Build.local.props

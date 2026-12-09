@@ -15,6 +15,7 @@
   </Folder>
   <Folder Name="/solution items/">
     <File Path=".gitignore" />
+    <File Path="Directory.Build.local.props" />
     <File Path="Directory.Build.props" />
     <File Path="LICENSE" />
     <File Path="README.md" />

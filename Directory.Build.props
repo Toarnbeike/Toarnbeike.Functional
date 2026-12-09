@@ -22,4 +22,7 @@
 	<PropertyGroup>
 		<NoWarn>$(NoWarn);S3060;S3358</NoWarn>
 	</PropertyGroup>
+	
+	<!-- Import local overrides if the file exists -->
+	<Import Project="Directory.Build.local.props" Condition="Exists('Directory.Build.local.props')" />
 </Project>
